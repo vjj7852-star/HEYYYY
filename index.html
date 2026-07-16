@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise For You 🌸</title>
+    <style>
+        /* Base & Background Styling */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec, #ffb3c6, #fbc4ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Container styling with soft glow */
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 35px 25px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(255, 75, 110, 0.25);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            margin: 20px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Polaroid Photo Frame */
+        .polaroid {
+            background: white;
+            padding: 12px 12px 25px 12px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+            transition: transform 0.5s ease;
+            margin: 0 auto 30px auto;
+            max-width: 220px;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .polaroid img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        /* Sparkly Heading */
+        h1 {
+            color: #ff477e;
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .subtitle {
+            color: #ff8fab;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        /* Heart Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #ffb3c6;
+        }
+        .divider span {
+            padding: 0 10px;
+            color: #ff477e;
+            font-size: 1.2rem;
+        }
+
+        /* Message Box styling */
+        .message-box {
+            color: #4a4a4a;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin: 20px 0;
+            font-style: italic;
+            text-align: left;
+            background: rgba(255, 229, 236, 0.4);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #ff477e;
+        }
+
+        /* Interactive Surprise Button */
+        .btn {
+            background: linear-gradient(45deg, #ff477e, #ff7096);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 71, 126, 0.4);
+            outline: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(255, 10, 84, 0.5);
+        }
+
+        /* Music Player controls */
+        .music-player {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #ff7096;
+        }
+
+        /* CSS for the floating elements */
+        .floating-element {
+            position: absolute;
+            user-select: none;
+            pointer-events: none;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) translateX(0) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(-10vh) translateX(var(--random-x)) scale(var(--random-scale)) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+    <!-- Importing Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,500;0,700;1,300;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Soft Romantic Background Music -->
+    <audio id="romanticSong" loop>
+        <source src="https://assets.mixkit.co/active_storage/sfx/123/123.wav" type="audio/wav">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" onclick="startMusic()">
+        <!-- Polaroid Frame with Cute Bear Hug GIF -->
+        <div class="polaroid">
+            <img src="https://media.tenor.com/7YfB5e_4NmsAAAAC/milk-and-mocha-hug.gif" alt="Cute Bears Hugging">
+            <div style="font-size: 0.85rem; margin-top: 10px; color: #ff477e; font-weight: bold; font-family: 'Poppins';">Sending You A Big Warm Hug! 🤗❤️</div>
+        </div>
+
+        <h1>Hey Beautiful! ✨</h1>
+        <div class="subtitle">A special letter for you</div>
+
+        <div class="divider">
+            <span>💖</span>
+        </div>
+
+        <!-- YAHAAN AAPKA PYAARA MESSAGE HAI -->
+        <div class="message-box">
+            "Hello Laado... <br><br> Jaan I LOVE U BHOT BHOT BHOT Jyaadaaaa!!!!! Mere kne hi rei kr Yaarr merU koni rei Je.... Mere M bilkul sabr koni iyaa ajeeb so huje jad tu baat koni kre Mn pto H Tu bhi bhot kre h par yarr...Chhod Hugi be baata Bas I Love U bhot bhot Jyaada <br><br>I miss u Mero betu!!! 🥺❤️"
+        </div>
+
+        <div class="divider">
+            <span>✨</span>
+        </div>
+
+        <button class="btn" onclick="triggerMagic(event)">Tap for Love Shower! 💕</button>
+
+        <!-- Music Control Switch -->
+        <div class="music-player">
+            <span style="cursor: pointer;" onclick="toggleMusic(event)">🎵 Tap to Play/Pause Music</span>
+        </div>
+    </div>
+
+    <script>
+        // Auto-start music on first tap anywhere in the container
+        let musicStarted = false;
+        function startMusic() {
+            if (!musicStarted) {
+                const song = document.getElementById('romanticSong');
+                song.volume = 0.4; // Soft volume
+                song.play().catch(e => console.log("User interaction needed."));
+                musicStarted = true;
+            }
+        }
+
+        // Play/Pause manual toggle
+        function toggleMusic(e) {
+            e.stopPropagation(); // Stop trigger of startMusic
+            const song = document.getElementById('romanticSong');
+            if (song.paused) {
+                song.play();
+            } else {
+                song.pause();
+            }
+        }
+
+        // Generate customized cute magic (Hearts, sparkles, flowers, bears)
+        function triggerMagic(e) {
+            e.stopPropagation(); // Stop trigger of startMusic
+            startMusic(); // Ensure music plays on button click
+
+            const emojis = ['❤️', '💖', '💝', '🌸', '✨', '💕', '🌹', '🧸'];
+            
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.classList.add('floating-element');
+                    el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    
+                    // Random positions, scales and paths
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.setProperty('--random-x', (Math.random() * 200 - 100) + 'px');
+                    el.style.setProperty('--random-scale', (Math.random() * 1.2 + 0.8));
+                    el.style.animationDuration = (Math.random() * 3 + 3) + 's'; // 3 to 6 seconds
+                    el.style.fontSize = (Math.random() * 20 + 20) + 'px'; // 20px to 40px
+                    
+                    document.body.appendChild(el);
+                    
+                    // Clean up after animation ends
+                    setTimeout(() => {
+                        el.remove();
+                    }, 6000);
+                }, i * 80);
+            }
+        }
+    </script>
+</body>
+</html>
